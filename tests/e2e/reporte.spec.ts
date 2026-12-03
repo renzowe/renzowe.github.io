@@ -4,30 +4,33 @@ import { es } from '../../src/i18n/es';
 
 const crm = proyectoPrincipal();
 const articulo = (page: import('@playwright/test').Page) => page.locator('#proyectos article.principal');
+const tieneCapturas = (crm.imagenes?.length ?? 0) > 0;
+const capturaVisible = (page: import('@playwright/test').Page) => articulo(page).locator('img:visible');
 
 test('el iframe carga solo al hacer clic', async ({ page }) => {
   test.skip(!crm.embed, 'falta el link de Power BI');
   await page.goto('/');
   await expect(articulo(page).locator('iframe')).toHaveCount(0);
-  await articulo(page).scrollIntoViewIfNeeded(); // la isla se hidrata al ser visible
-  if (crm.imagen) await expect(articulo(page).locator('img')).toBeVisible();
+  await articulo(page).scrollIntoViewIfNeeded();
+  if (tieneCapturas) await expect(capturaVisible(page)).toBeVisible();
   await articulo(page).getByRole('button', { name: es.comunes.abrirReporteInteractivo }).click();
   const iframe = articulo(page).locator('iframe');
   await expect(iframe).toHaveAttribute('src', crm.embed!);
   await expect(iframe).toHaveAttribute('title', crm.titulo.es);
   await expect(iframe).toBeFocused();
+  await expect(articulo(page).locator('[data-galeria]')).toBeHidden(); // el reporte reemplaza a la galería
 });
 
-test('la captura del CRM carga en diferido', async ({ page }) => {
-  test.skip(!crm.imagen, 'el CRM no tiene captura');
+test('las capturas del CRM cargan en diferido', async ({ page }) => {
+  test.skip(!tieneCapturas, 'el CRM no tiene capturas');
   await page.goto('/');
-  await expect(articulo(page).locator('img')).toHaveAttribute('loading', 'lazy');
+  for (const img of await articulo(page).locator('img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
 });
 
 test('sin embed solo se ve la captura', async ({ page }) => {
   test.skip(!!crm.embed, 'el CRM ya tiene embed');
   await page.goto('/');
-  await expect(articulo(page).locator('img')).toBeVisible();
+  await expect(capturaVisible(page)).toBeVisible();
   await expect(articulo(page).getByRole('button')).toHaveCount(0);
   await expect(articulo(page).locator('iframe')).toHaveCount(0);
 });
@@ -54,7 +57,7 @@ test('resultados del CRM', async ({ page }) => {
 });
 
 test('principal sin captura muestra el recuadro pendiente', async ({ page }) => {
-  test.skip(!!crm.imagen, 'el CRM tiene captura');
+  test.skip(tieneCapturas, 'el CRM tiene capturas');
   await page.goto('/');
   await expect(articulo(page)).toContainText(es.comunes.capturaPendiente);
 });

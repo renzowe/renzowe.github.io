@@ -19,7 +19,7 @@ const idioma = 'es';
 const t = textos(idioma);
 
 // Imagen para vista previa al compartir el link (redes, WhatsApp): captura del CRM.
-const capturaCrm = proyectoPrincipal().imagen;
+const capturaCrm = proyectoPrincipal().imagenes?.[0];
 const imagenOg = capturaCrm
   ? (await getImage({ src: await imagenProyecto(capturaCrm.archivo), width: 1200, format: 'png' })).src
   : undefined;

@@ -6,6 +6,14 @@ export type Categoria = 'datos' | 'sistemas';
 /** principal: bloque grande · destacado: fila o columna con detalle · mas: tabla "Más proyectos". */
 export type Nivel = 'principal' | 'destacado' | 'mas';
 
+/** Una captura del reporte. El archivo va en src/assets/proyectos/. */
+export type Captura = {
+  archivo: string;
+  /** Nombre corto de la pestaña, por ejemplo "Clientes". */
+  etiqueta: Texto;
+  alt: Texto;
+};
+
 export type Proyecto = {
   id: string;
   categoria: Categoria;
@@ -13,8 +21,8 @@ export type Proyecto = {
   titulo: Texto;
   descripcion: Texto;
   herramientas: string[];
-  /** Nombre del archivo en src/assets/proyectos/. Sin imagen se muestra "Captura pendiente". */
-  imagen?: { archivo: string; alt: Texto };
+  /** Capturas en el orden de las pestañas. Sin capturas, la fila muestra solo el texto. */
+  imagenes?: Captura[];
   /** Cada botón aparece solo si su link está definido. */
   links: { reporte?: string; github?: string };
   /** URL de "Publicar en la web" para el iframe. Solo el proyecto principal. */

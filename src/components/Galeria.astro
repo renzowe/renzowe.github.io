@@ -1,0 +1,118 @@
+---
+import { getImage } from 'astro:assets';
+import type { Captura } from '../data/tipos';
+import { imagenProyecto } from '../lib/imagenes';
+import { textos, tr, type Idioma } from '../i18n/utils';
+
+interface Props {
+  /** Prefijo único para los id de pestañas y paneles, por ejemplo el id del proyecto. */
+  id: string;
+  capturas: Captura[];
+  /** Nombre del reporte, para anunciar la lista de pestañas. */
+  titulo: string;
+  idioma: Idioma;
+  /** Ancho de la versión optimizada que se muestra en la página. */
+  ancho: number;
+  /** Proporción del recuadro, por ejemplo '16 / 9'. */
+  proporcion: string;
+  /** Pestañas más chicas, para las filas de 300 px. */
+  compacta?: boolean;
+}
+
+const { id, capturas, titulo, idioma, ancho, proporcion, compacta = false } = Astro.props;
+const t = textos(idioma);
+
+const imagenes = await Promise.all(
+  capturas.map(async (c) => {
+    const original = await imagenProyecto(c.archivo);
+    const vista = await getImage({ src: original, width: ancho, format: 'webp' });
+    return {
+      etiqueta: tr(c.etiqueta, idioma),
+      alt: tr(c.alt, idioma),
+      vista,
+      completa: original.src,
+    };
+  }),
+);
+---
+<div class:list={['galeria', { compacta }]} id={`galeria-${id}`} data-galeria data-etiqueta={`${t.comunes.paginasReporte}: ${titulo}`} style={`--proporcion: ${proporcion}`}>
+  {imagenes.map((img, i) => (
+    <div class="panel" id={`${id}-panel-${i}`} hidden={i > 0}>
+      <a href={img.completa} target="_blank" rel="noopener">
+        <img src={img.vista.src} alt={img.alt} loading="lazy" decoding="async" {...img.vista.attributes} />
+        <span class="sr-only">{t.comunes.imagenCompleta}</span>
+      </a>
+    </div>
+  ))}
+  {imagenes.length > 1 && (
+    <div class="pestanas">
+      {imagenes.map((img, i) => (
+        <a id={`${id}-pestana-${i}`} href={img.completa} target="_blank" rel="noopener" aria-current={i === 0 ? 'true' : undefined}>
+          {img.etiqueta}
+        </a>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .panel { aspect-ratio: var(--proporcion); border: 1px solid var(--color-line); border-radius: 4px; overflow: hidden; background: var(--color-surface); }
+  .panel[hidden] { display: none; }
+  .panel a { display: block; height: 100%; }
+  .panel img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .panel a:hover img { opacity: 0.92; }
+  .pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pestanas a {
+    padding: 5px 12px; border: 1px solid var(--color-line); border-radius: 3px;
+    font-size: 0.85rem; font-weight: 500; color: var(--color-ink); text-decoration: none; background: var(--color-surface);
+  }
+  .compacta .pestanas { gap: 4px; }
+  .compacta .pestanas a { padding: 4px 8px; font-size: 0.78rem; }
+  .pestanas a:hover { border-color: var(--color-navy); }
+  .pestanas a[aria-selected='true'], .pestanas a[aria-current='true'] { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+</style>
+
+<script>
+  // Convierte los links en pestañas accesibles. Sin JavaScript siguen siendo links a cada imagen.
+  function iniciar(galeria: HTMLElement) {
+    const lista = galeria.querySelector<HTMLElement>('.pestanas');
+    if (!lista) return;
+    const pestanas = [...lista.querySelectorAll<HTMLAnchorElement>('a')];
+    const paneles = [...galeria.querySelectorAll<HTMLElement>('.panel')];
+
+    const elegir = (activa: number) => {
+      pestanas.forEach((p, i) => {
+        p.setAttribute('aria-selected', String(i === activa));
+        p.tabIndex = i === activa ? 0 : -1;
+      });
+      paneles.forEach((panel, i) => (panel.hidden = i !== activa));
+    };
+
+    lista.setAttribute('role', 'tablist');
+    lista.setAttribute('aria-label', galeria.dataset.etiqueta ?? '');
+    pestanas.forEach((p, i) => {
+      p.setAttribute('role', 'tab');
+      p.setAttribute('aria-controls', paneles[i].id);
+      p.removeAttribute('aria-current');
+      p.removeAttribute('target');
+      paneles[i].setAttribute('role', 'tabpanel');
+      paneles[i].setAttribute('aria-labelledby', p.id);
+
+      p.addEventListener('click', (e) => {
+        e.preventDefault();
+        elegir(i);
+      });
+      p.addEventListener('keydown', (e) => {
+        const n = pestanas.length;
+        const destino = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        elegir(destino);
+        pestanas[destino].focus();
+      });
+    });
+    elegir(0);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach(iniciar);
+</script>

@@ -29,18 +29,32 @@ test('los links son https válidos', () => {
   }
 });
 
-test('toda imagen tiene alt y existe', () => {
+test('toda captura tiene alt, nombre de pestaña y existe', () => {
   for (const p of proyectos) {
-    if (!p.imagen) continue;
-    expect(p.imagen.alt.es.length, p.id).toBeGreaterThan(0);
-    expect(existsSync(`src/assets/proyectos/${p.imagen.archivo}`), p.imagen.archivo).toBe(true);
+    for (const c of p.imagenes ?? []) {
+      expect(c.alt.es.length, `${p.id}: ${c.archivo}`).toBeGreaterThan(0);
+      expect(c.etiqueta.es.length, `${p.id}: ${c.archivo}`).toBeGreaterThan(0);
+      expect(existsSync(`src/assets/proyectos/${c.archivo}`), c.archivo).toBe(true);
+    }
   }
 });
 
+test('todo archivo de src/assets/proyectos se usa en algún proyecto', () => {
+  // Vite publica todo lo que haya en esa carpeta: lo que sobra va a capturas/
+  const usados = new Set(proyectos.flatMap((p) => (p.imagenes ?? []).map((c) => c.archivo)));
+  const sobran = readdirSync('src/assets/proyectos').filter((f) => !usados.has(f));
+  expect(sobran).toEqual([]);
+});
+
+test('capturas de cada proyecto', () => {
+  const cuantas = Object.fromEntries(proyectos.map((p) => [p.id, p.imagenes?.length ?? 0]));
+  expect(cuantas).toMatchObject({ crm: 3, finanzas: 4, rrhh: 3, indicadores: 2, videojuegos: 1, etl: 0, hym: 0 });
+});
+
 test('reparto por sección', () => {
-  expect(proyectosPor('datos', 'destacado').map((p) => p.id)).toEqual(['etl', 'finanzas', 'hym']);
+  expect(proyectosPor('datos', 'destacado').map((p) => p.id)).toEqual(['finanzas', 'rrhh', 'indicadores', 'videojuegos', 'etl']);
   expect(proyectosPor('sistemas', 'destacado').map((p) => p.id)).toEqual(['asistencia', 'proveedores']);
-  expect(masProyectos()).toHaveLength(7);
+  expect(masProyectos().map((p) => p.id)).toEqual(['hym', 'merx', 'northwind', 'diabetes', 'abandono']);
 });
 
 test('enlaces de contacto', () => {

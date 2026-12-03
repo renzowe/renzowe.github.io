@@ -117,6 +117,8 @@ export const es = {
     capturaPendiente: 'Captura pendiente',
     abrirReporteInteractivo: 'Abrir reporte interactivo',
     pantallaCompleta: 'Abrir en pantalla completa',
+    paginasReporte: 'Páginas del reporte',
+    imagenCompleta: '(abre la imagen completa en otra pestaña)',
     menu: 'Abrir menú',
     cerrarMenu: 'Cerrar menú',
   },

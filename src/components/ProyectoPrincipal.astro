@@ -1,9 +1,8 @@
 ---
-import { getImage } from 'astro:assets';
 import Etiquetas from './Etiquetas.astro';
+import Galeria from './Galeria.astro';
 import ReporteEmbebido from './ReporteEmbebido';
 import { proyectoPrincipal } from '../data/proyectos';
-import { imagenProyecto } from '../lib/imagenes';
 import { textos, tr, type Idioma } from '../i18n/utils';
 
 interface Props {
@@ -15,21 +14,24 @@ const t = textos(idioma);
 const p = proyectoPrincipal();
 // Sin links.reporte, el link de pantalla completa usa el mismo reporte del iframe.
 const destinoReporte = p.links.reporte ?? p.embed;
-const captura = p.imagen
-  ? await getImage({ src: await imagenProyecto(p.imagen.archivo), width: 1280, format: 'webp' })
-  : undefined;
+const capturas = p.imagenes ?? [];
 ---
 <article class="principal">
   <div>
-    <ReporteEmbebido
-      client:visible
-      embed={p.embed}
-      imagen={captura?.src}
-      alt={p.imagen ? tr(p.imagen.alt, idioma) : ''}
-      titulo={tr(p.titulo, idioma)}
-      textoBoton={t.comunes.abrirReporteInteractivo}
-      textoPendiente={t.comunes.capturaPendiente}
-    />
+    {capturas.length > 0 ? (
+      <Galeria id={p.id} capturas={capturas} titulo={tr(p.titulo, idioma)} idioma={idioma} ancho={1280} proporcion="16 / 9.4" />
+    ) : (
+      <div class="pendiente">{t.comunes.capturaPendiente}</div>
+    )}
+    {p.embed && (
+      <ReporteEmbebido
+        client:idle
+        embed={p.embed}
+        titulo={tr(p.titulo, idioma)}
+        textoBoton={t.comunes.abrirReporteInteractivo}
+        idGaleria={capturas.length > 0 ? `galeria-${p.id}` : undefined}
+      />
+    )}
     {destinoReporte && (
       <p class="completa">
         <a href={destinoReporte} target="_blank" rel="noopener">{t.comunes.pantallaCompleta}</a>
@@ -57,6 +59,10 @@ const captura = p.imagen
   .principal { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
   h3 { font-size: 1.45rem; }
   .problema { margin-top: 14px; color: var(--color-muted); }
+  .pendiente {
+    aspect-ratio: 16 / 9.4; display: grid; place-items: center; border: 1px solid var(--color-line);
+    border-radius: 4px; background: #EEF1F5; color: var(--color-muted); font-size: 0.85rem;
+  }
   .completa { margin-top: 12px; font-weight: 600; font-size: 0.95rem; }
   .resultados { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
   .resultados li { padding-left: 16px; border-left: 3px solid var(--color-navy); }

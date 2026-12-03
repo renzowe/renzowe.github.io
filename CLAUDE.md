@@ -73,7 +73,8 @@ La cuenta de Power BI es institucional: si la universidad la elimina, se rompen 
 
 Próximo:
 - Cargar los links del usuario en `src/data/proyectos.ts` (`links.reporte`; en el CRM también `embed`) y `src/data/contacto.ts`; volver a correr `npm test` (las pruebas omitidas se activan solas).
-- Repositorio `renzowe.github.io` creado y primer commit subido por el usuario (2026-12-02). Mejoras menores de la revisión hechas después (pendientes de commit del usuario).
+- Sitio publicado en https://renzowe.github.io (2026-12-02); el workflow (test → build → deploy) pasó completo.
+- **Power BI "Publicar en la web" está desactivado por el administrador de la universidad** (2026-12-02). Los links `reportEmbed?...autoAuth=true` piden iniciar sesión: no sirven para el público. Aprobada la opción A (2026-12-03): galerías de capturas con pestañas (`Galeria.astro`, script sin React) en lugar de reportes en vivo. Filas destacadas de datos: Finanzas (4 capturas), Recursos Humanos (3, nombres ficticios), Indicadores Mundiales (2), Videojuegos (1) y ETL (sin captura: el usuario no quiere subirla; la fila muestra solo texto). H&M pasó a "Más proyectos" por no tener capturas. Si algún día hay link `view?r=`, `embed` vuelve a mostrar el botón del reporte interactivo debajo de la galería.
 - Decidido por el usuario: los números blancos dentro de las barras del gráfico A/B se quedan como en el prototipo, aunque su contraste (~3:1) no llega a AA.
-- En `src/assets/proyectos/` va solo lo que la página muestra (Vite publica todo lo que haya ahí). Las demás capturas siguen en `prototipo/img/`.
+- En `src/assets/proyectos/` va solo lo que la página muestra (Vite publica todo lo que haya ahí). Las capturas que no se usan van en `capturas/` (raíz, no se publica).
 - El workflow de publicación corre `npm test` antes de compilar: si una prueba falla, no se publica.

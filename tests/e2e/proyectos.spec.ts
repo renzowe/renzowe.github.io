@@ -2,22 +2,21 @@ import { test, expect } from '@playwright/test';
 import { proyectosPor, masProyectos } from '../../src/data/proyectos';
 import { es } from '../../src/i18n/es';
 
-test('tres filas de datos destacados', async ({ page }) => {
+test('filas de datos destacados', async ({ page }) => {
   await page.goto('/');
   const filas = page.locator('#proyectos .fila-proyecto');
-  await expect(filas).toHaveCount(3);
+  await expect(filas).toHaveCount(proyectosPor('datos', 'destacado').length);
   await expect(filas.locator('h3')).toHaveText(proyectosPor('datos', 'destacado').map((p) => p.titulo.es));
 });
 
-test('proyecto sin captura', async ({ page }) => {
+test('una fila sin captura no muestra un recuadro vacío', async ({ page }) => {
   await page.goto('/');
   const destacados = proyectosPor('datos', 'destacado');
   const filas = page.locator('#proyectos .fila-proyecto');
   for (const [i, p] of destacados.entries()) {
     const fila = filas.nth(i);
-    if (!p.imagen) await expect(fila).toContainText(es.comunes.capturaPendiente);
-    else await expect(fila.locator('img')).toBeVisible();
-    const links = fila.locator('a');
+    await expect(fila).not.toContainText(es.comunes.capturaPendiente);
+    const links = fila.locator('.links a');
     await expect(links).toHaveCount([p.links.reporte, p.links.github].filter(Boolean).length);
   }
 });
@@ -34,7 +33,7 @@ test('dos sistemas con stack', async ({ page }) => {
 test('tabla de más proyectos', async ({ page }) => {
   await page.goto('/');
   const filas = page.locator('#mas-proyectos tbody tr');
-  await expect(filas).toHaveCount(7);
+  await expect(filas).toHaveCount(masProyectos().length);
   for (const [i, p] of masProyectos().entries()) {
     const celdaVer = filas.nth(i).locator('td').last();
     const destino = p.links.reporte ?? p.links.github;

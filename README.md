@@ -2,7 +2,7 @@
 
 Sitio personal publicado en **https://renzowe.github.io**: proyectos de datos (Power BI, SQL Server, Python), sistemas a medida y servicios para pequeños negocios y empresas medianas.
 
-Hecho con [Astro](https://astro.build), React (solo en el menú móvil y en el reporte embebido) y Tailwind CSS. Las pruebas usan Playwright.
+Hecho con [Astro](https://astro.build), React (solo en el menú móvil y en el botón del reporte de Power BI) y Tailwind CSS. Las pruebas usan Playwright.
 
 ## Comandos
 
@@ -23,7 +23,7 @@ Si es la primera vez que usas Playwright en esta computadora: `npx playwright in
 |---|---|
 | Agregar o quitar un proyecto | `src/data/proyectos.ts`: agrega un elemento a la lista. `nivel` decide dónde aparece (`principal`, `destacado` o `mas`) |
 | Poner el link de un reporte de Power BI | `links.reporte` del proyecto en `src/data/proyectos.ts`. En el CRM, `embed` es el link del iframe |
-| Agregar una captura | Copia la imagen a `src/assets/proyectos/` y pon su nombre en `imagen.archivo`. Deja en esa carpeta solo las capturas que la página muestra: todo lo que esté ahí se copia al sitio publicado |
+| Agregar una captura | Copia la imagen a `src/assets/proyectos/` y agrégala a `imagenes` del proyecto, con su `archivo`, `etiqueta` (el nombre de la pestaña) y `alt`. Con dos o más capturas aparecen pestañas. Deja en esa carpeta solo las capturas que la página muestra: todo lo que esté ahí se copia al sitio publicado, y una prueba avisa si sobra alguna. Las que no se usan van en `capturas/` |
 | Cambiar WhatsApp, correo, LinkedIn o CV | `src/data/contacto.ts`. El CV va en `public/cv.pdf` con `cv: '/cv.pdf'` |
 | Cambiar un texto fijo (títulos, servicios, sobre mí) | `src/i18n/es.ts` |
 
