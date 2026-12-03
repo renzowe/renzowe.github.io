@@ -52,5 +52,4 @@ tests/
 ├─ unit/         datos y textos
 └─ e2e/          la página en el navegador (escritorio y celular de 375 px)
 docs/            documento de diseño y plan de implementación
-prototipo/       prototipo HTML aprobado (no se publica)
 ```
