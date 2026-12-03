@@ -87,8 +87,8 @@ export const es = {
 
   sobreMi: {
     titulo: 'Sobre mí',
-    /** Pendiente del usuario. Si está vacío, el párrafo no se muestra. */
-    presentacion: '',
+    /** Si está vacío, el párrafo no se muestra. */
+    presentacion: 'Soy analista de datos y desarrollador. Me gusta partir de una pregunta concreta de negocio, como qué se vende, si los clientes vuelven o si una campaña de verdad funcionó, y llevarla desde la base de datos hasta un reporte que cualquiera en la empresa pueda leer y usar para decidir.',
     complemento: 'Trabajo tanto del lado de los datos como del desarrollo, así que puedo acompañar un proyecto desde que se registra la información hasta que se convierte en un reporte.',
     descargarCv: 'Descargar CV',
     habilidades: [

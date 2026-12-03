@@ -9,14 +9,14 @@ test('tr usa el español si falta el idioma pedido', () => {
   expect(tr(sinIngles, 'en' as never)).toBe('Hola');
 });
 
-test('ningún texto de la interfaz está vacío salvo la presentación pendiente', () => {
+test('ningún texto de la interfaz está vacío', () => {
   const vacios: string[] = [];
   const recorrer = (valor: unknown, ruta: string) => {
     if (typeof valor === 'string') { if (!valor.trim()) vacios.push(ruta); return; }
     if (valor && typeof valor === 'object') for (const [k, v] of Object.entries(valor)) recorrer(v, `${ruta}.${k}`);
   };
   recorrer(textos('es'), 'es');
-  expect(vacios).toEqual(['es.sobreMi.presentacion']);
+  expect(vacios).toEqual([]);
 });
 
 test('todo proyecto tiene título y descripción en español', () => {
