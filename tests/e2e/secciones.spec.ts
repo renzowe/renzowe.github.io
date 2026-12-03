@@ -1,0 +1,40 @@
+import { test, expect } from '@playwright/test';
+import { contacto } from '../../src/data/contacto';
+import { es } from '../../src/i18n/es';
+
+test('orden de secciones', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.locator('main > [id]').evaluateAll((els) => els.map((e) => e.id));
+  expect(ids).toEqual(['proyectos', 'sistemas', 'mas-proyectos', 'servicios', 'sobre-mi', 'contacto']);
+  // La portada va antes que todas las secciones
+  await expect(page.locator('main > :first-child h1')).toHaveText(es.portada.titulo);
+});
+
+test('servicios', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#servicios .paso h3')).toHaveText(['Registra', 'Ordena', 'Decide']);
+  await expect(page.locator('#servicios .oferta')).toHaveCount(2);
+});
+
+test('contacto sin datos vacíos', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('#contacto a');
+  const { cv, ...resto } = contacto;
+  await expect(links).toHaveCount(Object.values(resto).filter(Boolean).length);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''))) {
+    expect(href).toMatch(/^(https:\/\/|mailto:)/);
+  }
+});
+
+test('CV', async ({ page }) => {
+  await page.goto('/');
+  const boton = page.locator('#sobre-mi').getByRole('link', { name: es.sobreMi.descargarCv });
+  if (contacto.cv) await expect(boton).toHaveAttribute('href', contacto.cv);
+  else await expect(boton).toHaveCount(0);
+});
+
+test('sobre mí sin presentación vacía', async ({ page }) => {
+  await page.goto('/');
+  const parrafos = page.locator('#sobre-mi .texto p');
+  for (const texto of await parrafos.allTextContents()) expect(texto.trim()).not.toBe('');
+});

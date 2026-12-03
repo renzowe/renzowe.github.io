@@ -1,0 +1,12 @@
+---
+import { textos, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = textos(Astro.props.idioma);
+---
+<footer class="py-7 text-[0.88rem] text-muted">
+  <div class="wrap">{t.pie}</div>
+</footer>

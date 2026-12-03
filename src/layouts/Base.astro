@@ -1,0 +1,35 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '../styles/global.css';
+import type { Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  imagenOg?: string;
+}
+
+const { idioma, titulo, descripcion, imagenOg } = Astro.props;
+const imagenOgAbsoluta = imagenOg ? new URL(imagenOg, Astro.site ?? Astro.url).href : undefined;
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {imagenOgAbsoluta && <meta property="og:image" content={imagenOgAbsoluta} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

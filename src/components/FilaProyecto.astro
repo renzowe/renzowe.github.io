@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Etiquetas from './Etiquetas.astro';
+import type { Proyecto } from '../data/tipos';
+import { imagenProyecto } from '../lib/imagenes';
+import { textos, tr, type Idioma } from '../i18n/utils';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+}
+
+const { proyecto: p, idioma } = Astro.props;
+const t = textos(idioma);
+---
+<article class="fila-proyecto">
+  {p.imagen ? (
+    <div class="miniatura">
+      <Image src={imagenProyecto(p.imagen.archivo)} alt={tr(p.imagen.alt, idioma)} width={600} />
+    </div>
+  ) : (
+    <div class="miniatura vacia"><span>{t.comunes.capturaPendiente}</span></div>
+  )}
+  <div>
+    <h3>{tr(p.titulo, idioma)}</h3>
+    <p>{tr(p.descripcion, idioma)}</p>
+    <Etiquetas items={p.herramientas} etiqueta={t.comunes.tecnologias} />
+    {(p.links.reporte || p.links.github) && (
+      <div class="links">
+        {p.links.reporte && <a href={p.links.reporte} target="_blank" rel="noopener">{t.comunes.abrirReporte}</a>}
+        {p.links.github && <a href={p.links.github} target="_blank" rel="noopener">{t.comunes.verGithub}</a>}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .fila-proyecto {
+    display: grid; grid-template-columns: 300px 1fr; gap: 32px;
+    padding: 32px 0; border-bottom: 1px solid var(--color-line); align-items: start;
+  }
+  .miniatura { aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); }
+  .miniatura :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .miniatura.vacia { display: grid; place-items: center; color: var(--color-muted); font-size: 0.85rem; background: #EEF1F5; }
+  p { margin-top: 10px; color: var(--color-muted); max-width: 62ch; }
+  @media (max-width: 760px) { .fila-proyecto { grid-template-columns: 1fr; gap: 18px; } }
+</style>

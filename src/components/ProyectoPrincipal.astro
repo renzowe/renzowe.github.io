@@ -1,0 +1,65 @@
+---
+import { getImage } from 'astro:assets';
+import Etiquetas from './Etiquetas.astro';
+import ReporteEmbebido from './ReporteEmbebido';
+import { proyectoPrincipal } from '../data/proyectos';
+import { imagenProyecto } from '../lib/imagenes';
+import { textos, tr, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos(idioma);
+const p = proyectoPrincipal();
+// Sin links.reporte, el link de pantalla completa usa el mismo reporte del iframe.
+const destinoReporte = p.links.reporte ?? p.embed;
+const captura = p.imagen
+  ? await getImage({ src: imagenProyecto(p.imagen.archivo), width: 1280, format: 'webp' })
+  : undefined;
+---
+<article class="principal">
+  <div>
+    <ReporteEmbebido
+      client:visible
+      embed={p.embed}
+      imagen={captura?.src}
+      alt={p.imagen ? tr(p.imagen.alt, idioma) : ''}
+      titulo={tr(p.titulo, idioma)}
+      textoBoton={t.comunes.abrirReporteInteractivo}
+      textoPendiente={t.comunes.capturaPendiente}
+    />
+    {destinoReporte && (
+      <p class="completa">
+        <a href={destinoReporte} target="_blank" rel="noopener">{t.comunes.pantallaCompleta}</a>
+      </p>
+    )}
+  </div>
+  <div>
+    <h3>{tr(p.titulo, idioma)}</h3>
+    <p class="problema">{tr(p.descripcion, idioma)}</p>
+    {p.resultados && (
+      <ul class="resultados">
+        {p.resultados.map((r) => <li><b>{r.cifra}</b> {tr(r.texto, idioma)}</li>)}
+      </ul>
+    )}
+    <Etiquetas items={p.herramientas} etiqueta={t.comunes.tecnologias} />
+    {p.links.github && (
+      <div class="links">
+        <a href={p.links.github} target="_blank" rel="noopener">{t.comunes.verCodigo}</a>
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .principal { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  h3 { font-size: 1.45rem; }
+  .problema { margin-top: 14px; color: var(--color-muted); }
+  .completa { margin-top: 12px; font-weight: 600; font-size: 0.95rem; }
+  .resultados { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .resultados li { padding-left: 16px; border-left: 3px solid var(--color-navy); }
+  .resultados b { font-size: 1.15rem; }
+  @media (max-width: 900px) { .principal { grid-template-columns: 1fr; } }
+</style>

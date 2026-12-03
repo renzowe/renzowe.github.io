@@ -1,0 +1,18 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.astro/
+
+# Pruebas
+test-results/
+playwright-report/
+
+# Entorno y editor
+.env
+.env.*
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Registro de trabajo de Claude
+.superpowers/

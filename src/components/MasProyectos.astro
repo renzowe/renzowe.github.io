@@ -1,0 +1,56 @@
+---
+import { masProyectos } from '../data/proyectos';
+import { textos, tr, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos(idioma).mas;
+---
+<section id="mas-proyectos" class="section band" aria-labelledby="mas-titulo">
+  <div class="wrap">
+    <div class="section-head"><h2 id="mas-titulo">{t.titulo}</h2></div>
+    <table class="mas">
+      <thead>
+        <tr>
+          <th>{t.columnas.proyecto}</th>
+          <th>{t.columnas.queHace}</th>
+          <th>{t.columnas.herramientas}</th>
+          <th>{t.columnas.ver}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {masProyectos().map((p) => (
+          <tr>
+            <td>{tr(p.titulo, idioma)}</td>
+            <td>{tr(p.descripcion, idioma)}</td>
+            <td>{p.herramientas.join(', ')}</td>
+            <td>
+              {p.links.reporte ? (
+                <a href={p.links.reporte} target="_blank" rel="noopener">{t.reporte}</a>
+              ) : p.links.github ? (
+                <a href={p.links.github} target="_blank" rel="noopener">{t.github}</a>
+              ) : null}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .mas { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .mas th { text-align: left; font-weight: 600; color: var(--color-muted); font-size: 0.85rem; padding: 0 16px 10px 0; border-bottom: 1px solid var(--color-line); }
+  .mas td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .mas td:first-child { font-weight: 600; }
+  .mas td:nth-child(2) { color: var(--color-muted); }
+  @media (max-width: 760px) {
+    .mas thead { display: none; }
+    .mas tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+    .mas td { display: block; padding: 2px 0; border: 0; }
+    .mas td:empty { display: none; }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import MenuMovil from './MenuMovil';
+import { textos, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = textos(Astro.props.idioma);
+---
+<header class="sticky top-0 z-10 border-b border-line bg-surface">
+  <div class="wrap relative flex h-16 items-center justify-between gap-6">
+    <a class="text-[1.1rem] font-bold text-ink no-underline" href="#inicio">{t.nav.marca}</a>
+    <nav aria-label={t.nav.etiqueta} class="flex gap-[22px] text-[0.95rem] max-[761px]:hidden">
+      {t.nav.items.map((item) => (
+        <a href={item.href} class="text-muted no-underline hover:text-ink">{item.label}</a>
+      ))}
+    </nav>
+    <MenuMovil
+      client:idle
+      items={t.nav.items}
+      etiquetaAbrir={t.comunes.menu}
+      etiquetaCerrar={t.comunes.cerrarMenu}
+    />
+  </div>
+</header>

@@ -1,0 +1,35 @@
+---
+import GraficoAB from './GraficoAB.astro';
+import { textos, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const p = textos(idioma).portada;
+---
+<div class="portada">
+  <div class="wrap">
+    <div>
+      <h1>{p.titulo}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={p.botonPrincipal.href}>{p.botonPrincipal.label}</a>
+        <a class="btn btn-secondary" href={p.botonSecundario.href}>{p.botonSecundario.label}</a>
+      </div>
+    </div>
+    <GraficoAB idioma={idioma} />
+  </div>
+</div>
+
+<style>
+  .portada { padding: 72px 0 88px; }
+  .portada .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); font-weight: 600; letter-spacing: -0.015em; }
+  .lead { margin-top: 20px; font-size: 1.2rem; color: var(--color-muted); max-width: 34ch; }
+  @media (max-width: 900px) {
+    .portada { padding: 48px 0 64px; }
+    .portada .wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

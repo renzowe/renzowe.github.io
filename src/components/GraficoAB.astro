@@ -1,0 +1,65 @@
+---
+import { gruposAB } from '../data/pruebaAB';
+import { textos, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const g = textos(Astro.props.idioma).graficoAB;
+const grupos = gruposAB.map((datos, i) => ({ ...datos, ...g.grupos[i] }));
+---
+<figure class="prueba-ab" aria-labelledby="prueba-ab-pregunta">
+  <p class="pregunta" id="prueba-ab-pregunta">{g.pregunta}</p>
+  <p class="subtitulo">{g.subtitulo}</p>
+  <div class="barras">
+    {grupos.map((grupo) => (
+      <div class="fila">
+        <span class="etiqueta">{grupo.nombre}<small>{grupo.detalle}</small></span>
+        <div class="pista">
+          <div class:list={['barra', grupo.tipo]} data-grupo={grupo.tipo} style={`--w: ${grupo.porcentaje}%`}>
+            {grupo.etiqueta}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="diferencia">
+    <strong>{g.uplift}</strong>
+    <span>{g.upliftTexto}</span>
+  </div>
+  <figcaption class="pie">{g.pie}</figcaption>
+</figure>
+
+<style>
+  .prueba-ab { margin: 0; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 4px; padding: 28px 28px 22px; }
+  .pregunta { font-weight: 700; font-size: 1.15rem; }
+  .subtitulo { color: var(--color-muted); font-size: 0.95rem; margin-top: 4px; }
+  .barras { margin-top: 26px; display: grid; gap: 18px; }
+  .fila { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 14px; }
+  .etiqueta { font-weight: 600; font-size: 0.95rem; }
+  .etiqueta small { display: block; font-weight: 400; color: var(--color-muted); font-size: 0.8rem; }
+  .pista { position: relative; height: 40px; }
+  .barra {
+    height: 100%; border-radius: 0 2px 2px 0; width: var(--w);
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
+    color: #fff; font-weight: 700; font-size: 1rem;
+    transform-origin: left; animation: crecer 900ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .barra.campana { background: var(--color-accent); }
+  .barra.control { background: var(--color-control); animation-delay: 150ms; }
+  @keyframes crecer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .barra { animation: none; } }
+  .diferencia {
+    margin: 18px 0 0 126px; padding-top: 14px; border-top: 1px dashed var(--color-line);
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  }
+  .diferencia strong { font-size: 2rem; font-weight: 700; color: var(--color-accent-ink); line-height: 1; white-space: nowrap; }
+  .diferencia span { color: var(--color-muted); font-size: 0.95rem; max-width: 28ch; }
+  .pie { margin-top: 18px; font-size: 0.85rem; color: var(--color-muted); }
+  @media (max-width: 480px) {
+    .prueba-ab { padding: 22px 18px 18px; }
+    .fila { grid-template-columns: 84px 1fr; }
+    .diferencia { margin-left: 0; }
+  }
+</style>

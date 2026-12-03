@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Portada from '../components/Portada.astro';
+import ProyectoPrincipal from '../components/ProyectoPrincipal.astro';
+import FilaProyecto from '../components/FilaProyecto.astro';
+import Sistemas from '../components/Sistemas.astro';
+import MasProyectos from '../components/MasProyectos.astro';
+import Servicios from '../components/Servicios.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Contacto from '../components/Contacto.astro';
+import PiePagina from '../components/PiePagina.astro';
+import { getImage } from 'astro:assets';
+import { proyectoPrincipal, proyectosPor } from '../data/proyectos';
+import { imagenProyecto } from '../lib/imagenes';
+import { textos } from '../i18n/utils';
+
+const idioma = 'es';
+const t = textos(idioma);
+
+// Imagen para vista previa al compartir el link (redes, WhatsApp): captura del CRM.
+const capturaCrm = proyectoPrincipal().imagen;
+const imagenOg = capturaCrm
+  ? (await getImage({ src: imagenProyecto(capturaCrm.archivo), width: 1200, format: 'png' })).src
+  : undefined;
+---
+<Base idioma={idioma} titulo={t.meta.titulo} descripcion={t.meta.descripcion} imagenOg={imagenOg}>
+  <Encabezado idioma={idioma} />
+  <main id="inicio">
+    <Portada idioma={idioma} />
+    <section id="proyectos" class="section band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{t.proyectos.titulo}</h2>
+          <p>{t.proyectos.intro}</p>
+        </div>
+        <ProyectoPrincipal idioma={idioma} />
+        <div class="filas">
+          {proyectosPor('datos', 'destacado').map((p) => <FilaProyecto proyecto={p} idioma={idioma} />)}
+        </div>
+      </div>
+    </section>
+    <Sistemas idioma={idioma} />
+    <MasProyectos idioma={idioma} />
+    <Servicios idioma={idioma} />
+    <SobreMi idioma={idioma} />
+    <Contacto idioma={idioma} />
+  </main>
+  <PiePagina idioma={idioma} />
+</Base>
+
+<style>
+  .filas { margin-top: 64px; border-top: 1px solid var(--color-line); }
+</style>

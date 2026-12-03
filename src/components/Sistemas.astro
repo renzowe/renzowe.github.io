@@ -1,0 +1,58 @@
+---
+import { proyectosPor } from '../data/proyectos';
+import { textos, tr, type Idioma } from '../i18n/utils';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos(idioma);
+const sistemas = proyectosPor('sistemas', 'destacado');
+---
+<section id="sistemas" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{t.sistemas.titulo}</h2>
+      <p>{t.sistemas.intro}</p>
+    </div>
+    <div class="sistemas">
+      {sistemas.map((s) => (
+        <article class="sistema">
+          <h3>{tr(s.titulo, idioma)}</h3>
+          <p>{tr(s.descripcion, idioma)}</p>
+          {s.stack && (
+            <dl class="stack">
+              {s.stack.map((fila) => (
+                <>
+                  <dt>{tr(fila.etiqueta, idioma)}</dt>
+                  <dd>{fila.valor}</dd>
+                </>
+              ))}
+            </dl>
+          )}
+          {s.links.github && (
+            <div class="links">
+              <a href={s.links.github} target="_blank" rel="noopener">{t.comunes.verGithub}</a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sistemas { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-line); }
+  .sistema { padding: 32px 32px 32px 0; }
+  .sistema + .sistema { padding: 32px 0 32px 32px; border-left: 1px solid var(--color-line); }
+  .sistema p { margin-top: 10px; color: var(--color-muted); }
+  .stack { margin: 18px 0 0; display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 6px 16px; font-size: 0.92rem; }
+  .stack dt { color: var(--color-muted); }
+  .stack dd { margin: 0; font-weight: 500; }
+  @media (max-width: 760px) {
+    .sistemas { grid-template-columns: 1fr; }
+    .sistema, .sistema + .sistema { padding: 28px 0; border-left: 0; }
+    .sistema + .sistema { border-top: 1px solid var(--color-line); }
+  }
+</style>
