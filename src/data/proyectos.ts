@@ -102,7 +102,6 @@ export const proyectos: Proyecto[] = [
     titulo: { es: 'Videojuegos' },
     descripcion: { es: 'Ventas históricas de la industria por región, plataforma y género' },
     herramientas: ['Power BI'],
-    imagen: { archivo: 'videojuegos.png', alt: { es: 'Reporte de ventas de videojuegos por región, plataforma y género' } },
     links: {},
   },
   {
@@ -112,7 +111,6 @@ export const proyectos: Proyecto[] = [
     titulo: { es: 'Recursos humanos' },
     descripcion: { es: 'Colaboradores, sueldos y evaluación de desempeño' },
     herramientas: ['Power BI'],
-    imagen: { archivo: 'rrhh.png', alt: { es: 'Reporte de recursos humanos: colaboradores, sueldos y desempeño' } },
     links: {},
   },
   {

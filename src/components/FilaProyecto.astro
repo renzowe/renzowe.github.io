@@ -12,11 +12,12 @@ interface Props {
 
 const { proyecto: p, idioma } = Astro.props;
 const t = textos(idioma);
+const captura = p.imagen ? await imagenProyecto(p.imagen.archivo) : undefined;
 ---
 <article class="fila-proyecto">
-  {p.imagen ? (
+  {captura && p.imagen ? (
     <div class="miniatura">
-      <Image src={imagenProyecto(p.imagen.archivo)} alt={tr(p.imagen.alt, idioma)} width={600} />
+      <Image src={captura} alt={tr(p.imagen.alt, idioma)} width={600} />
     </div>
   ) : (
     <div class="miniatura vacia"><span>{t.comunes.capturaPendiente}</span></div>

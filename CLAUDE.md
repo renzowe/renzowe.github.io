@@ -73,6 +73,7 @@ La cuenta de Power BI es institucional: si la universidad la elimina, se rompen 
 
 Próximo:
 - Cargar los links del usuario en `src/data/proyectos.ts` (`links.reporte`; en el CRM también `embed`) y `src/data/contacto.ts`; volver a correr `npm test` (las pruebas omitidas se activan solas).
-- Decisión pendiente del usuario: contraste de los números blancos dentro de las barras del gráfico A/B (~3:1, no llega a AA 4.5:1). Opciones: dejarlo como en el prototipo, número fuera de la barra en color oscuro, o barras más oscuras.
-- Mejoras menores anotadas en la revisión, sin hacer: etiqueta del nav móvil, cerrar menú al salir con Tab, foco tras abrir el iframe, contorno de foco en la banda azul, pruebas en el workflow de publicación.
-- El usuario hace el primer push al repositorio `renzowe.github.io` y activa Settings → Pages → GitHub Actions.
+- Repositorio `renzowe.github.io` creado y primer commit subido por el usuario (2026-12-02). Mejoras menores de la revisión hechas después (pendientes de commit del usuario).
+- Decidido por el usuario: los números blancos dentro de las barras del gráfico A/B se quedan como en el prototipo, aunque su contraste (~3:1) no llega a AA.
+- En `src/assets/proyectos/` va solo lo que la página muestra (Vite publica todo lo que haya ahí). Las demás capturas siguen en `prototipo/img/`.
+- El workflow de publicación corre `npm test` antes de compilar: si una prueba falla, no se publica.

@@ -21,7 +21,7 @@ const t = textos(idioma);
 // Imagen para vista previa al compartir el link (redes, WhatsApp): captura del CRM.
 const capturaCrm = proyectoPrincipal().imagen;
 const imagenOg = capturaCrm
-  ? (await getImage({ src: imagenProyecto(capturaCrm.archivo), width: 1200, format: 'png' })).src
+  ? (await getImage({ src: await imagenProyecto(capturaCrm.archivo), width: 1200, format: 'png' })).src
   : undefined;
 ---
 <Base idioma={idioma} titulo={t.meta.titulo} descripcion={t.meta.descripcion} imagenOg={imagenOg}>

@@ -15,6 +15,13 @@ test('el iframe carga solo al hacer clic', async ({ page }) => {
   const iframe = articulo(page).locator('iframe');
   await expect(iframe).toHaveAttribute('src', crm.embed!);
   await expect(iframe).toHaveAttribute('title', crm.titulo.es);
+  await expect(iframe).toBeFocused();
+});
+
+test('la captura del CRM carga en diferido', async ({ page }) => {
+  test.skip(!crm.imagen, 'el CRM no tiene captura');
+  await page.goto('/');
+  await expect(articulo(page).locator('img')).toHaveAttribute('loading', 'lazy');
 });
 
 test('sin embed solo se ve la captura', async ({ page }) => {

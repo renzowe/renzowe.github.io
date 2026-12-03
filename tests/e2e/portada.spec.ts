@@ -8,10 +8,10 @@ test('muestra el título y los botones', async ({ page }) => {
 });
 
 test('gráfico con cifras reales', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // barras en su ancho final, sin esperar la animación
   await page.goto('/');
   const figura = page.locator('figure.prueba-ab');
   for (const cifra of ['66.7 %', '37.5 %', '+29.2 p.p.']) await expect(figura).toContainText(cifra);
-  await page.waitForTimeout(1200); // fin de la animación de las barras
   const campana = await figura.locator('[data-grupo="campana"]').boundingBox();
   const control = await figura.locator('[data-grupo="control"]').boundingBox();
   expect(campana!.width).toBeGreaterThan(control!.width);

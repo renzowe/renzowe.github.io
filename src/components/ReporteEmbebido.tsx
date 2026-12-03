@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Props = {
   /** URL de "Publicar en la web". Sin ella solo se muestra la captura. */
@@ -15,18 +15,24 @@ type Props = {
 export default function ReporteEmbebido({ embed, imagen, alt, titulo, textoBoton, textoPendiente }: Props) {
   const [cargado, setCargado] = useState(false);
   const [hidratado, setHidratado] = useState(false);
+  const iframe = useRef<HTMLIFrameElement>(null);
 
   // Sin JavaScript el botón no serviría: solo se muestra después de hidratar.
   useEffect(() => setHidratado(true), []);
 
+  // Al quitar el botón, el foco pasa al reporte en vez de perderse.
+  useEffect(() => {
+    if (cargado) iframe.current?.focus();
+  }, [cargado]);
+
   return (
     <div className="relative aspect-[16/9.4] overflow-hidden rounded border border-line bg-surface">
       {cargado && embed ? (
-        <iframe src={embed} title={titulo} loading="lazy" allowFullScreen className="h-full w-full border-0" />
+        <iframe ref={iframe} src={embed} title={titulo} loading="lazy" allowFullScreen className="h-full w-full border-0" />
       ) : (
         <>
           {imagen ? (
-            <img src={imagen} alt={alt} className="h-full w-full object-cover object-left-top" />
+            <img src={imagen} alt={alt} loading="lazy" className="h-full w-full object-cover object-left-top" />
           ) : (
             <div className="grid h-full w-full place-items-center bg-[#EEF1F5] text-[0.85rem] text-muted">
               {textoPendiente}

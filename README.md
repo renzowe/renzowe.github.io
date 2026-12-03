@@ -23,7 +23,7 @@ Si es la primera vez que usas Playwright en esta computadora: `npx playwright in
 |---|---|
 | Agregar o quitar un proyecto | `src/data/proyectos.ts`: agrega un elemento a la lista. `nivel` decide dónde aparece (`principal`, `destacado` o `mas`) |
 | Poner el link de un reporte de Power BI | `links.reporte` del proyecto en `src/data/proyectos.ts`. En el CRM, `embed` es el link del iframe |
-| Agregar una captura | Copia la imagen a `src/assets/proyectos/` y pon su nombre en `imagen.archivo` |
+| Agregar una captura | Copia la imagen a `src/assets/proyectos/` y pon su nombre en `imagen.archivo`. Deja en esa carpeta solo las capturas que la página muestra: todo lo que esté ahí se copia al sitio publicado |
 | Cambiar WhatsApp, correo, LinkedIn o CV | `src/data/contacto.ts`. El CV va en `public/cv.pdf` con `cv: '/cv.pdf'` |
 | Cambiar un texto fijo (títulos, servicios, sobre mí) | `src/i18n/es.ts` |
 

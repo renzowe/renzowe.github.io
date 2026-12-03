@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { proyectos, proyectoPrincipal, proyectosPor, masProyectos } from '../../src/data/proyectos';
 import { enlaceWhatsapp, enlaceCorreo } from '../../src/data/contacto';
 
@@ -11,7 +11,13 @@ test('ids únicos', () => {
 test('un solo principal y es el CRM', () => {
   expect(proyectos.filter((p) => p.nivel === 'principal')).toHaveLength(1);
   expect(proyectoPrincipal().id).toBe('crm');
-  expect(proyectoPrincipal().embed).not.toBe('');
+});
+
+test('el embed es un link de "Publicar en la web" de Power BI', () => {
+  for (const p of proyectos) {
+    if (p.embed === undefined) continue;
+    expect(p.embed, p.id).toMatch(/^https:\/\/app\.powerbi\.com\/view\?r=.+/);
+  }
 });
 
 test('los links son https válidos', () => {
@@ -40,4 +46,12 @@ test('reparto por sección', () => {
 test('enlaces de contacto', () => {
   expect(enlaceWhatsapp('+51 987 654 321')).toBe('https://wa.me/51987654321');
   expect(enlaceCorreo('hola@ejemplo.com')).toBe('mailto:hola@ejemplo.com');
+});
+
+test('la compilación solo incluye imágenes que la página usa', () => {
+  // dist/ lo genera el webServer de Playwright antes de las pruebas
+  const html = readFileSync('dist/index.html', 'utf-8');
+  const imagenes = readdirSync('dist/_astro').filter((f) => /\.(png|jpe?g|webp)$/.test(f));
+  const sinUso = imagenes.filter((f) => !html.includes(f));
+  expect(sinUso).toEqual([]);
 });

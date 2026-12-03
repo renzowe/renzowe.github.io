@@ -38,3 +38,20 @@ test('sobre mí sin presentación vacía', async ({ page }) => {
   const parrafos = page.locator('#sobre-mi .texto p');
   for (const texto of await parrafos.allTextContents()) expect(texto.trim()).not.toBe('');
 });
+
+test('el foco se ve sobre la banda azul de contacto', async ({ page }) => {
+  const { cv, ...resto } = contacto;
+  test.skip(!Object.values(resto).some(Boolean), 'no hay botones de contacto');
+  await page.goto('/');
+  const boton = page.locator('#contacto a').first();
+  await boton.focus();
+  const contorno = await boton.evaluate((el) => getComputedStyle(el).outlineColor);
+  expect(contorno).toBe('rgb(255, 255, 255)');
+});
+
+test('sin datos de contacto no queda un bloque vacío', async ({ page }) => {
+  await page.goto('/');
+  const botones = page.locator('#contacto .botones');
+  if (Object.entries(contacto).some(([k, v]) => k !== 'cv' && v)) await expect(botones).toHaveCount(1);
+  else await expect(botones).toHaveCount(0);
+});

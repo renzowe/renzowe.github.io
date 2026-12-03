@@ -16,7 +16,7 @@ const p = proyectoPrincipal();
 // Sin links.reporte, el link de pantalla completa usa el mismo reporte del iframe.
 const destinoReporte = p.links.reporte ?? p.embed;
 const captura = p.imagen
-  ? await getImage({ src: imagenProyecto(p.imagen.archivo), width: 1280, format: 'webp' })
+  ? await getImage({ src: await imagenProyecto(p.imagen.archivo), width: 1280, format: 'webp' })
   : undefined;
 ---
 <article class="principal">

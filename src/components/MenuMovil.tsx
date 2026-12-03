@@ -4,15 +4,18 @@ type Item = { href: string; label: string };
 
 type Props = {
   items: Item[];
+  /** Nombre del bloque de navegación para lectores de pantalla. */
+  etiquetaNav: string;
   etiquetaAbrir: string;
   etiquetaCerrar: string;
 };
 
 /** Menú de navegación para pantallas de menos de 760 px. */
-export default function MenuMovil({ items, etiquetaAbrir, etiquetaCerrar }: Props) {
+export default function MenuMovil({ items, etiquetaNav, etiquetaAbrir, etiquetaCerrar }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [hidratado, setHidratado] = useState(false);
   const boton = useRef<HTMLButtonElement>(null);
+  const contenedor = useRef<HTMLDivElement>(null);
 
   // Sin JavaScript el botón no serviría: solo se muestra después de hidratar.
   useEffect(() => setHidratado(true), []);
@@ -25,14 +28,24 @@ export default function MenuMovil({ items, etiquetaAbrir, etiquetaCerrar }: Prop
         boton.current?.focus();
       }
     };
+    // Se cierra si el foco o un clic quedan fuera del menú
+    const alSalir = (e: Event) => {
+      if (e.target instanceof Node && !contenedor.current?.contains(e.target)) setAbierto(false);
+    };
     document.addEventListener('keydown', alPresionar);
-    return () => document.removeEventListener('keydown', alPresionar);
+    document.addEventListener('focusin', alSalir);
+    document.addEventListener('pointerdown', alSalir);
+    return () => {
+      document.removeEventListener('keydown', alPresionar);
+      document.removeEventListener('focusin', alSalir);
+      document.removeEventListener('pointerdown', alSalir);
+    };
   }, [abierto]);
 
   if (!hidratado) return null;
 
   return (
-    <div className="min-[761px]:hidden">
+    <div ref={contenedor} className="min-[761px]:hidden">
       <button
         ref={boton}
         type="button"
@@ -52,7 +65,7 @@ export default function MenuMovil({ items, etiquetaAbrir, etiquetaCerrar }: Prop
       </button>
       <nav
         id="menu-movil"
-        aria-label={etiquetaAbrir}
+        aria-label={etiquetaNav}
         hidden={!abierto}
         className="absolute inset-x-0 top-full border-b border-line bg-surface"
       >

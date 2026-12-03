@@ -8,6 +8,10 @@ test('la página carga sin errores de consola', async ({ page }) => {
   const respuesta = await page.goto('/');
   expect(respuesta?.status()).toBe(200);
   await expect(page).toHaveTitle('Renzo Wong · Datos y sistemas');
+  // Recorre la página para que se hidraten todas las islas (client:visible)
+  await page.locator('#proyectos article.principal').scrollIntoViewIfNeeded();
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   expect(errores).toEqual([]);
 });
 
