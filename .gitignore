@@ -14,5 +14,8 @@ playwright-report/
 !.vscode/extensions.json
 .DS_Store
 
+# Capturas de respaldo que la página no muestra
+capturas/
+
 # Registro de trabajo de Claude
 .superpowers/
