@@ -22,7 +22,7 @@ test('el embed es un link de "Publicar en la web" de Power BI', () => {
 
 test('los links son https válidos', () => {
   for (const p of proyectos) {
-    for (const url of [p.links.reporte, p.links.github, p.embed]) {
+    for (const url of [p.links.reporte, p.links.github, p.links.demo, p.embed]) {
       if (url === undefined) continue;
       expect(new URL(url).protocol, `${p.id}: ${url}`).toBe('https:');
     }
@@ -48,13 +48,21 @@ test('todo archivo de src/assets/proyectos se usa en algún proyecto', () => {
 
 test('capturas de cada proyecto', () => {
   const cuantas = Object.fromEntries(proyectos.map((p) => [p.id, p.imagenes?.length ?? 0]));
-  expect(cuantas).toMatchObject({ crm: 3, finanzas: 4, rrhh: 3, indicadores: 2, videojuegos: 1, etl: 0, hym: 0 });
+  expect(cuantas).toMatchObject({
+    crm: 3, northwind: 3, finanzas: 4, rrhh: 3, indicadores: 2, videojuegos: 1, etl: 0, hym: 0,
+    asistencia: 3, proveedores: 4,
+  });
 });
 
 test('reparto por sección', () => {
-  expect(proyectosPor('datos', 'destacado').map((p) => p.id)).toEqual(['finanzas', 'rrhh', 'indicadores', 'videojuegos', 'etl']);
+  expect(proyectosPor('datos', 'destacado').map((p) => p.id)).toEqual(['northwind', 'finanzas', 'rrhh', 'indicadores', 'videojuegos', 'etl']);
   expect(proyectosPor('sistemas', 'destacado').map((p) => p.id)).toEqual(['asistencia', 'proveedores']);
-  expect(masProyectos().map((p) => p.id)).toEqual(['hym', 'merx', 'northwind', 'diabetes', 'abandono']);
+  expect(masProyectos().map((p) => p.id)).toEqual(['hym', 'merx', 'diabetes', 'abandono']);
+});
+
+test('solo proveedores tiene demo pública', () => {
+  const conDemo = proyectos.filter((p) => p.links.demo).map((p) => p.id);
+  expect(conDemo).toEqual(['proveedores']);
 });
 
 test('enlaces de contacto', () => {

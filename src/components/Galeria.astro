@@ -17,9 +17,11 @@ interface Props {
   proporcion: string;
   /** Pestañas más chicas, para las filas de 300 px. */
   compacta?: boolean;
+  /** cover recorta desde la esquina superior izquierda; contain muestra la pantalla completa. */
+  ajuste?: 'cover' | 'contain';
 }
 
-const { id, capturas, titulo, idioma, ancho, proporcion, compacta = false } = Astro.props;
+const { id, capturas, titulo, idioma, ancho, proporcion, compacta = false, ajuste = 'cover' } = Astro.props;
 const t = textos(idioma);
 
 const imagenes = await Promise.all(
@@ -35,7 +37,7 @@ const imagenes = await Promise.all(
   }),
 );
 ---
-<div class:list={['galeria', { compacta }]} id={`galeria-${id}`} data-galeria data-etiqueta={`${t.comunes.paginasReporte}: ${titulo}`} style={`--proporcion: ${proporcion}`}>
+<div class:list={['galeria', { compacta }]} id={`galeria-${id}`} data-galeria data-etiqueta={`${t.comunes.paginasReporte}: ${titulo}`} style={`--proporcion: ${proporcion}; --ajuste: ${ajuste}`}>
   {imagenes.map((img, i) => (
     <div class="panel" id={`${id}-panel-${i}`} hidden={i > 0}>
       <a href={img.completa} target="_blank" rel="noopener">
@@ -59,7 +61,7 @@ const imagenes = await Promise.all(
   .panel { aspect-ratio: var(--proporcion); border: 1px solid var(--color-line); border-radius: 4px; overflow: hidden; background: var(--color-surface); }
   .panel[hidden] { display: none; }
   .panel a { display: block; height: 100%; }
-  .panel img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .panel img { width: 100%; height: 100%; object-fit: var(--ajuste); object-position: top left; }
   .panel a:hover img { opacity: 0.92; }
   .pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .pestanas a {

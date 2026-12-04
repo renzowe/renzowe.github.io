@@ -1,4 +1,5 @@
 ---
+import Galeria from './Galeria.astro';
 import { proyectosPor } from '../data/proyectos';
 import { textos, tr, type Idioma } from '../i18n/utils';
 
@@ -19,6 +20,11 @@ const sistemas = proyectosPor('sistemas', 'destacado');
     <div class="sistemas">
       {sistemas.map((s) => (
         <article class="sistema">
+          {s.imagenes && s.imagenes.length > 0 && (
+            <div class="capturas">
+              <Galeria id={s.id} capturas={s.imagenes} titulo={tr(s.titulo, idioma)} idioma={idioma} ancho={1040} proporcion="2.3 / 1" ajuste="contain" compacta />
+            </div>
+          )}
           <h3>{tr(s.titulo, idioma)}</h3>
           <p>{tr(s.descripcion, idioma)}</p>
           {s.stack && (
@@ -31,11 +37,13 @@ const sistemas = proyectosPor('sistemas', 'destacado');
               ))}
             </dl>
           )}
-          {s.links.github && (
+          {(s.links.demo || s.links.github) && (
             <div class="links">
-              <a href={s.links.github} target="_blank" rel="noopener">{t.comunes.verGithub}</a>
+              {s.links.demo && <a href={s.links.demo} target="_blank" rel="noopener">{t.comunes.verDemo}</a>}
+              {s.links.github && <a href={s.links.github} target="_blank" rel="noopener">{t.comunes.verGithub}</a>}
             </div>
           )}
+          {s.links.demo && <p class="aviso">{t.comunes.avisoDemo}</p>}
         </article>
       ))}
     </div>
@@ -47,6 +55,8 @@ const sistemas = proyectosPor('sistemas', 'destacado');
   .sistema { padding: 32px 32px 32px 0; }
   .sistema + .sistema { padding: 32px 0 32px 32px; border-left: 1px solid var(--color-line); }
   .sistema p { margin-top: 10px; color: var(--color-muted); }
+  .capturas { margin-bottom: 22px; }
+  .sistema .aviso { margin-top: 8px; font-size: 0.85rem; }
   .stack { margin: 18px 0 0; display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 6px 16px; font-size: 0.92rem; }
   .stack dt { color: var(--color-muted); }
   .stack dd { margin: 0; font-weight: 500; }

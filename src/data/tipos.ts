@@ -24,7 +24,8 @@ export type Proyecto = {
   /** Capturas en el orden de las pestañas. Sin capturas, la fila muestra solo el texto. */
   imagenes?: Captura[];
   /** Cada botón aparece solo si su link está definido. */
-  links: { reporte?: string; github?: string };
+  /** demo: la app publicada (por ejemplo en Render), para que el visitante la pruebe. */
+  links: { reporte?: string; github?: string; demo?: string };
   /** URL de "Publicar en la web" para el iframe. Solo el proyecto principal. */
   embed?: string;
   resultados?: { cifra: string; texto: Texto }[];

@@ -118,6 +118,8 @@ export const es = {
     abrirReporteInteractivo: 'Abrir reporte interactivo',
     pantallaCompleta: 'Abrir en pantalla completa',
     paginasReporte: 'Páginas del reporte',
+    verDemo: 'Ver demo',
+    avisoDemo: 'Está en un servidor gratuito: la primera visita puede tardar hasta un minuto en abrir.',
     imagenCompleta: '(abre la imagen completa en otra pestaña)',
     menu: 'Abrir menú',
     cerrarMenu: 'Cerrar menú',

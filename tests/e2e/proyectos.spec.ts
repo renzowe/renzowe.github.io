@@ -30,6 +30,32 @@ test('dos sistemas con stack', async ({ page }) => {
   }
 });
 
+test('cada sistema muestra sus capturas con pestañas', async ({ page }) => {
+  await page.goto('/');
+  const articulos = page.locator('#sistemas article');
+  for (const [i, s] of proyectosPor('sistemas', 'destacado').entries()) {
+    const galeria = articulos.nth(i).locator('[data-galeria]');
+    await expect(galeria.getByRole('tab'), s.id).toHaveText((s.imagenes ?? []).map((c) => c.etiqueta.es));
+    await expect(galeria.getByRole('tabpanel').locator('img'), s.id).toBeVisible();
+  }
+});
+
+test('la demo se abre en otra pestaña y avisa que puede tardar', async ({ page }) => {
+  await page.goto('/');
+  for (const [i, s] of proyectosPor('sistemas', 'destacado').entries()) {
+    const articulo = page.locator('#sistemas article').nth(i);
+    const demo = articulo.getByRole('link', { name: es.comunes.verDemo });
+    if (!s.links.demo) {
+      await expect(demo, s.id).toHaveCount(0);
+      await expect(articulo, s.id).not.toContainText(es.comunes.avisoDemo);
+      continue;
+    }
+    await expect(demo).toHaveAttribute('href', s.links.demo);
+    await expect(demo).toHaveAttribute('target', '_blank');
+    await expect(articulo).toContainText(es.comunes.avisoDemo);
+  }
+});
+
 test('tabla de más proyectos', async ({ page }) => {
   await page.goto('/');
   const filas = page.locator('#mas-proyectos tbody tr');

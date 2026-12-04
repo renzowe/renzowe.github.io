@@ -41,6 +41,34 @@ export const proyectos: Proyecto[] = [
   // ── Proyectos de datos destacados ───────────────────────────────────
 
   {
+    id: 'northwind',
+    categoria: 'datos',
+    nivel: 'destacado',
+    titulo: { es: 'Northwind: pipeline medallón y dashboard de ventas' },
+    descripcion: {
+      es: 'Llevé los 11 CSV de Northwind por una arquitectura medallón (bronze, silver y gold) en Python y Parquet hasta un modelo estrella, con reglas de calidad y una conciliación contra el origen sin diferencias. Sobre él construí un dashboard de tres páginas: visión ejecutiva, clientes y productos, y logística.',
+    },
+    herramientas: ['Python', 'Pandas', 'Parquet', 'Power BI', 'DAX', 'PBIP'],
+    imagenes: [
+      {
+        archivo: 'Northwind_vision.png',
+        etiqueta: { es: 'Ejecutivo' },
+        alt: { es: 'Resumen ejecutivo de ventas: $1.27 millones netos, 830 pedidos, 89 clientes, evolución mensual y ventas por categoría y país' },
+      },
+      {
+        archivo: 'Northwind_clientes.png',
+        etiqueta: { es: 'Clientes' },
+        alt: { es: 'Análisis de clientes y productos: concentración acumulada de ventas por cliente, productos más vendidos y frecuencia frente a valor' },
+      },
+      {
+        archivo: 'Northwind_logistica.png',
+        etiqueta: { es: 'Logística' },
+        alt: { es: 'Desempeño logístico: 95.43 % de entregas a tiempo, pedidos con retraso, cumplimiento mensual y por transportista' },
+      },
+    ],
+    links: { github: 'https://github.com/renzowe/Proyecto_Northwind_BI' },
+  },
+  {
     id: 'finanzas',
     categoria: 'datos',
     nivel: 'destacado',
@@ -161,9 +189,26 @@ export const proyectos: Proyecto[] = [
     nivel: 'destacado',
     titulo: { es: 'Control de asistencia académica' },
     descripcion: {
-      es: 'Sistema web para que varias instituciones educativas registren la asistencia de sus alumnos con códigos QR, cada una con sus propios usuarios y datos.',
+      es: 'Sistema web para que varias instituciones educativas registren la asistencia con códigos QR, cada una con sus propios datos. Cada rol ve lo suyo: el administrador, la institución completa; el docente, sus secciones y alumnos en riesgo; el estudiante, su asistencia por curso.',
     },
     herramientas: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'JWT'],
+    imagenes: [
+      {
+        archivo: 'AsistenciaAdminInstitucion.png',
+        etiqueta: { es: 'Administrador' },
+        alt: { es: 'Panel institucional del administrador: estudiantes, docentes, matrículas, asistencia global y secciones con mayor inasistencia' },
+      },
+      {
+        archivo: 'AsistenciaPanelDocente.png',
+        etiqueta: { es: 'Docente' },
+        alt: { es: 'Panel del docente: clases del día, estudiantes en riesgo y asistencia de sus secciones' },
+      },
+      {
+        archivo: 'AsistenciaEstudiantePanel.png',
+        etiqueta: { es: 'Estudiante' },
+        alt: { es: 'Panel del estudiante: porcentaje de asistencia por curso y botón para marcar asistencia con QR' },
+      },
+    ],
     links: { github: 'https://github.com/renzowe/sistema-academico-asistencia' },
     stack: [
       { etiqueta: { es: 'Backend' }, valor: 'FastAPI, SQLAlchemy, PostgreSQL' },
@@ -177,13 +222,39 @@ export const proyectos: Proyecto[] = [
     nivel: 'destacado',
     titulo: { es: 'Evaluación de proveedores con IA' },
     descripcion: {
-      es: 'Sistema de apoyo a la decisión que evalúa proveedores según varios criterios y recomienda el más conveniente, con asistencia de inteligencia artificial.',
+      es: 'Recomienda el proveedor más conveniente para cada compra con un motor de decisión multicriterio: precio, calidad e historial de entregas. Un asistente con IA conversa con el usuario para armar la solicitud, pero el puntaje lo calcula siempre el motor, de forma determinística y explicable.',
     },
-    herramientas: ['Python', 'PostgreSQL', 'Docker Compose'],
-    links: { github: 'https://github.com/renzowe/sistema-proveedores-ia' },
+    herramientas: ['Python', 'PostgreSQL', 'Claude API', 'Docker Compose'],
+    imagenes: [
+      {
+        archivo: 'ProveedoresPanelPrincipal.png',
+        etiqueta: { es: 'Panel' },
+        alt: { es: 'Dashboard con proveedores activos, productos, cumplimiento histórico y últimas evaluaciones con su proveedor recomendado' },
+      },
+      {
+        archivo: 'ProveedoresEvaluar.png',
+        etiqueta: { es: 'Asistente IA' },
+        alt: { es: 'Nueva evaluación: asistente conversacional con Claude junto al formulario y las prioridades precio, calidad, logística o balanceado' },
+      },
+      {
+        archivo: 'ProveedoresGestion.png',
+        etiqueta: { es: 'Proveedores' },
+        alt: { es: 'Lista de proveedores con RUC, ciudad, contacto y estado' },
+      },
+      {
+        archivo: 'ProveedoresMetricas.png',
+        etiqueta: { es: 'Desempeño' },
+        alt: { es: 'Desempeño de proveedores: cumplimiento y tiempo promedio de entrega por operación' },
+      },
+    ],
+    links: {
+      github: 'https://github.com/renzowe/sistema-proveedores-ia',
+      demo: 'https://sistema-proveedores-ia-1.onrender.com/',
+    },
     stack: [
       { etiqueta: { es: 'Backend' }, valor: 'Python, PostgreSQL' },
-      { etiqueta: { es: 'Despliegue' }, valor: 'Docker Compose' },
+      { etiqueta: { es: 'IA' }, valor: 'Asistente con Claude; motor multicriterio determinístico' },
+      { etiqueta: { es: 'Despliegue' }, valor: 'Docker Compose, Render, Neon' },
       { etiqueta: { es: 'Calidad' }, valor: 'Pruebas automatizadas' },
     ],
   },
@@ -206,15 +277,6 @@ export const proyectos: Proyecto[] = [
     descripcion: { es: 'Reporte de ventas' },
     herramientas: ['Power BI'],
     links: {},
-  },
-  {
-    id: 'northwind',
-    categoria: 'datos',
-    nivel: 'mas',
-    titulo: { es: 'Northwind BI' },
-    descripcion: { es: 'Análisis de la base de datos Northwind' },
-    herramientas: ['Python'],
-    links: { github: 'https://github.com/renzowe/Proyecto_Northwind_BI' },
   },
   {
     id: 'diabetes',
