@@ -10,7 +10,3 @@ export const contacto: Contacto = {
 export function enlaceWhatsapp(numero: string): string {
   return `https://wa.me/${numero.replace(/\D/g, '')}`;
 }
-
-export function enlaceCorreo(correo: string): string {
-  return `mailto:${correo}`;
-}

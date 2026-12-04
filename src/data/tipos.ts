@@ -36,6 +36,7 @@ export type Proyecto = {
 export type Contacto = {
   /** Número con código de país, por ejemplo '+51 987 654 321'. */
   whatsapp?: string;
+  /** Se muestra escrito, con un botón para copiarlo. */
   correo?: string;
   linkedin?: string;
   github?: string;

@@ -1,5 +1,5 @@
 ---
-import { contacto, enlaceCorreo, enlaceWhatsapp } from '../data/contacto';
+import { contacto, enlaceWhatsapp } from '../data/contacto';
 import { textos, type Idioma } from '../i18n/utils';
 
 interface Props {
@@ -11,7 +11,6 @@ const c = textos(Astro.props.idioma).contacto;
 // Orden de prioridad: el primero definido lleva el estilo principal.
 const botones = [
   contacto.whatsapp && { href: enlaceWhatsapp(contacto.whatsapp), label: c.whatsapp, externo: true },
-  contacto.correo && { href: enlaceCorreo(contacto.correo), label: c.correo, externo: false },
   contacto.linkedin && { href: contacto.linkedin, label: c.linkedin, externo: true },
   contacto.github && { href: contacto.github, label: c.github, externo: true },
 ].filter((b): b is { href: string; label: string; externo: boolean } => Boolean(b));
@@ -34,6 +33,15 @@ const botones = [
       ))}
     </div>
     )}
+    {contacto.correo && (
+    <div class="correo" data-correo={contacto.correo}>
+      <span class="etiqueta">{c.correo}</span>
+      <span class="direccion">{contacto.correo}</span>
+      <!-- Sin JavaScript el botón no serviría, así que empieza oculto -->
+      <button type="button" class="btn copiar" hidden>{c.copiarCorreo}</button>
+      <span class="aviso" role="status" data-copiado={c.copiado}></span>
+    </div>
+    )}
   </div>
 </section>
 
@@ -46,5 +54,31 @@ const botones = [
   .btn:hover { background: #fff; color: var(--color-navy); }
   .btn.principal { background: #fff; border-color: #fff; color: var(--color-navy); }
   .contacto :focus-visible { outline-color: #fff; }
+  .correo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 24px; }
+  .correo .etiqueta { color: #C9D3DF; }
+  .correo .direccion { font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+  .copiar { padding-block: 6px; font-size: 0.9rem; cursor: pointer; background: transparent; }
+  .copiar[hidden] { display: none; }
+  .aviso { color: #C9D3DF; font-size: 0.9rem; }
   .btn.principal:hover { background: #E3E8EF; border-color: #E3E8EF; color: var(--color-navy); }
 </style>
+
+<script>
+  const bloque = document.querySelector<HTMLElement>('#contacto .correo');
+  const boton = bloque?.querySelector<HTMLButtonElement>('.copiar');
+  const aviso = bloque?.querySelector<HTMLElement>('.aviso');
+  if (bloque && boton && aviso && navigator.clipboard) {
+    boton.hidden = false;
+    let reloj: number | undefined;
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bloque.dataset.correo ?? '');
+        aviso.textContent = aviso.dataset.copiado ?? '';
+        clearTimeout(reloj);
+        reloj = window.setTimeout(() => (aviso.textContent = ''), 3000);
+      } catch {
+        // Si el navegador no deja copiar, el correo sigue escrito y se puede seleccionar.
+      }
+    });
+  }
+</script>

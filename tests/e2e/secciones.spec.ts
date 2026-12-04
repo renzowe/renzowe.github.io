@@ -19,10 +19,10 @@ test('servicios', async ({ page }) => {
 test('contacto sin datos vacíos', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('#contacto a');
-  const { cv, ...resto } = contacto;
+  const { cv, correo, ...resto } = contacto;
   await expect(links).toHaveCount(Object.values(resto).filter(Boolean).length);
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''))) {
-    expect(href).toMatch(/^(https:\/\/|mailto:)/);
+    expect(href).toMatch(/^https:\/\//);
   }
 });
 
@@ -54,4 +54,32 @@ test('sin datos de contacto no queda un bloque vacío', async ({ page }) => {
   const botones = page.locator('#contacto .botones');
   if (Object.entries(contacto).some(([k, v]) => k !== 'cv' && v)) await expect(botones).toHaveCount(1);
   else await expect(botones).toHaveCount(0);
+});
+
+test.describe('correo', () => {
+  test.skip(!contacto.correo, 'no hay correo');
+
+  test('se ve escrito y no depende de un programa de correo', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#contacto .correo')).toContainText(contacto.correo!);
+    await expect(page.locator('#contacto a[href^="mailto:"]')).toHaveCount(0);
+  });
+
+  test('el botón copia el correo y avisa', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    const boton = page.locator('#contacto').getByRole('button', { name: es.contacto.copiarCorreo });
+    await boton.click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(contacto.correo);
+    await expect(page.locator('#contacto [role="status"]')).toHaveText(es.contacto.copiado);
+  });
+
+  test.describe('sin JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('se ve el correo y no queda un botón que no hace nada', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('#contacto .correo')).toContainText(contacto.correo!);
+      await expect(page.locator('#contacto').getByRole('button')).toHaveCount(0);
+    });
+  });
 });

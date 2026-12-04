@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { proyectos, proyectoPrincipal, proyectosPor, masProyectos } from '../../src/data/proyectos';
-import { enlaceWhatsapp, enlaceCorreo } from '../../src/data/contacto';
+import { enlaceWhatsapp } from '../../src/data/contacto';
 
 test('ids únicos', () => {
   const ids = proyectos.map((p) => p.id);
@@ -67,7 +67,6 @@ test('solo proveedores tiene demo pública', () => {
 
 test('enlaces de contacto', () => {
   expect(enlaceWhatsapp('+51 987 654 321')).toBe('https://wa.me/51987654321');
-  expect(enlaceCorreo('hola@ejemplo.com')).toBe('mailto:hola@ejemplo.com');
 });
 
 test('la compilación solo incluye imágenes que la página usa', () => {
